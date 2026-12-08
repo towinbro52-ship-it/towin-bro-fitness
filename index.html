@@ -1,0 +1,548 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Towin Bro Fitness</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky top nav on desktop, bottom tab bar on phone; one view visible at a time; 3D stage is the hero. */
+:root{--bg:#0a0a0b;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--fg:#f6f6f6;--mute:#a0a0a8;--red:#e10600;--red2:#ff3b30;color-scheme:dark;--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 84px;background-image:radial-gradient(900px 500px at 85% -10%,rgba(225,6,0,.22),transparent 60%)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,9vw,104px);font-weight:800}h2{font-size:clamp(32px,5vw,52px);font-weight:700}h3{font-size:22px;font-weight:700}
+p{margin:.4em 0}.mute{color:var(--mute)}.red{color:var(--red2)}
+.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:20px;padding:12px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.logo{font:800 24px var(--display);letter-spacing:.06em;white-space:nowrap}.logo b{color:var(--red2)}
+nav.top{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button,.tabs button,.chip{background:none;border:1px solid transparent;color:var(--mute);padding:7px 11px;border-radius:8px;font:500 13px var(--body);cursor:pointer}
+nav.top button:hover,.chip:hover{color:var(--fg)}
+nav button.on,.chip.on{color:#fff;background:var(--red);border-color:var(--red)}
+nav.bottom{display:none;position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(10,10,11,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));justify-content:space-around}
+nav.bottom button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 8px;min-width:56px}
+nav.bottom svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+@media(max-width:860px){nav.top{display:none}nav.bottom{display:flex}header{justify-content:space-between}}
+section.view{display:none;padding:22px 0 40px}section.view.on{display:block}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(12px);padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.grid>*{min-width:0}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14px var(--body);cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--line)}.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:4/5;max-height:640px;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 30%,#2a0907,#0a0a0b 70%);touch-action:none;cursor:grab}
+.stage canvas{display:block;width:100%;height:100%}
+.stage .tag{position:absolute;left:12px;top:12px;font-size:11px;background:rgba(0,0,0,.6);border:1px solid var(--line);padding:4px 9px;border-radius:99px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.card{cursor:pointer;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);display:inline-block;margin:2px 4px 2px 0}
+.pill.beg{color:#7ee787}.pill.int{color:#f2cc60}.pill.adv{color:#ff7b72}
+ul.t{margin:.3em 0;padding-left:1.1em}ul.t li{margin:.2em 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+input,select,textarea{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px 12px;font:15px var(--body);width:100%}
+select option{background:#111}
+label{font-size:12px;color:var(--mute);display:block;margin:8px 0 3px}
+.chat{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;height:min(70vh,640px)}
+@media(max-width:860px){.chat{grid-template-columns:1fr;height:auto}#convos{flex-direction:row;overflow-x:auto}}
+#convos{display:flex;flex-direction:column;gap:6px;overflow:auto}
+#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:300px;max-height:60vh;padding:4px}
+.m{max-width:85%;padding:10px 13px;border-radius:14px;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--red)}.m.a{background:rgba(255,255,255,.08)}
+.bar{height:8px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.stat{font:800 40px var(--display)}
+.warn{border:1px solid #f2cc60;color:#f2cc60;border-radius:10px;padding:8px 12px;font-size:13px;margin:8px 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;color:#000;padding:9px 16px;border-radius:99px;z-index:50;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+ <div class="logo">TOWIN <b>BRO</b> FITNESS</div>
+ <nav class="top" id="navtop"></nav>
+</header>
+
+<section class="view" id="v-home">
+ <div class="hero">
+  <div>
+   <span class="pill">Prototype · Dhaka</span>
+   <h1>Build your body.<br><span class="red">Master your skills.</span></h1>
+   <p class="mute" style="max-width:46ch;margin:16px 0">Calisthenics academy with a 6 ft 3D trainer, 15+ skills from push-ups to one-arm handstand, a coach chat in Bangla and English, plans, and Bangladeshi diet guides.</p>
+   <div class="ctl"><button class="btn" data-go="trainer">Meet the 3D trainer</button><button class="btn ghost" data-go="academy">Start the academy</button></div>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+    <div class="glass"><div class="stat" id="hs1">0</div><span class="mute">workouts logged</span></div>
+    <div class="glass"><div class="stat" id="hs2">0</div><span class="mute">day streak</span></div>
+    <div class="glass"><div class="stat" id="hs3">0</div><span class="mute">skills unlocked</span></div>
+   </div>
+  </div>
+  <div class="stage" id="stageHome"><span class="tag">Live 3D · drag to rotate</span></div>
+ </div>
+</section>
+
+<section class="view" id="v-about">
+ <h2>About Towin Bro</h2>
+ <div class="split" style="margin-top:16px">
+  <div class="glass"><h3>Mission</h3><p>Towin Bro Fitness teaches bodyweight strength and skills step by step, from your first push-up to the human flag. No gym needed.</p><p class="mute">Created by Shihab. Based in Segunbagicha, Dhaka.</p></div>
+  <div class="glass"><h3>Honest status</h3><div class="warn">This is a front-end prototype. The trainer is a procedural 3D rig, not a motion-captured GLB. Chat runs in offline coach mode. Accounts and data are saved only in this browser.</div></div>
+ </div>
+</section>
+
+<section class="view" id="v-trainer">
+ <h2>AI 3D Trainer</h2>
+ <div class="split" style="margin-top:14px">
+  <div><div class="stage" id="stageMain"><span class="tag" id="stageTag">Procedural rig · 183 cm</span></div></div>
+  <div>
+   <div class="glass"><h3 id="exName">Push-up</h3><p class="mute" id="exShort"></p>
+    <div class="ctl" id="playCtl"></div>
+    <div class="ctl" id="viewCtl"></div>
+    <label for="spd">Speed</label><input type="range" id="spd" min="0.2" max="1.5" step="0.1" value="1">
+   </div>
+   <div class="glass" style="margin-top:12px"><h3>Exercise</h3><div class="ctl" id="exPick"></div>
+    <div class="warn">Animation slot: drop rigged .glb clips into /assets/trainer/ and map them in the clip table. Until then the built-in rig animates joint angles directly.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-academy">
+ <h2>Calisthenics Academy</h2>
+ <div class="ctl" id="lvlTabs"></div>
+ <div class="grid" id="acaGrid"></div>
+ <div class="glass" id="acaDetail" style="margin-top:16px" hidden></div>
+</section>
+
+<section class="view" id="v-library">
+ <h2>Workout Library</h2>
+ <div class="ctl"><input id="libQ" placeholder="Search exercises or muscles" style="max-width:320px"></div>
+ <div class="grid" id="libGrid"></div>
+</section>
+
+<section class="view" id="v-chat">
+ <h2>AI Fitness Chat</h2>
+ <div class="warn">Offline coach mode: replies come from built-in rules, not a live AI model. A secure backend endpoint is needed to connect a real AI API; no API key belongs in this page.</div>
+ <div class="chat glass">
+  <div id="convosBox" style="display:flex;flex-direction:column;gap:8px;min-width:0"><button class="btn" id="newChat">+ New conversation</button><div id="convos"></div></div>
+  <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div id="msgs"></div><div class="ctl" id="sugg"></div>
+   <form id="chatForm" style="display:flex;gap:8px"><input id="chatIn" placeholder="Ask in Bangla or English…" autocomplete="off"><button class="btn">Send</button></form></div>
+ </div>
+</section>
+
+<section class="view" id="v-plans">
+ <h2>Training Plans</h2>
+ <div class="grid" id="planGrid"></div>
+ <div class="glass" id="planDetail" style="margin-top:16px" hidden></div>
+</section>
+
+<section class="view" id="v-diet">
+ <h2>Diet &amp; Nutrition</h2>
+ <div class="ctl" id="dietTabs"></div><div class="grid" id="dietGrid"></div>
+ <div class="glass" style="margin-top:16px"><h3>Hydration &amp; recovery</h3><ul class="t"><li>Drink about 35 ml of water per kg of body weight daily, more in Dhaka heat.</li><li>Add a pinch of salt and lemon after sweaty sessions.</li><li>Sleep 7–9 hours. Muscles grow during rest.</li><li>Protein target: roughly 1.6–2.0 g per kg body weight, spread over 3–4 meals.</li></ul></div>
+</section>
+
+<section class="view" id="v-progress">
+ <h2>Progress Tracker</h2>
+ <div class="split" style="margin-top:14px">
+  <div class="glass"><h3>Profile</h3>
+   <form id="profForm"><label for="pName">Name</label><input id="pName"><label for="pLvl">Level</label><select id="pLvl"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><label for="pW">Weight (kg)</label><input id="pW" type="number" step="0.1"><br><button class="btn" style="margin-top:12px">Save profile</button></form>
+   <p class="mute">Saved on this device only. Cloud accounts need a Supabase or Firebase project.</p></div>
+  <div class="glass"><h3>Log a workout</h3>
+   <label for="lgEx">Exercise</label><select id="lgEx"></select><label for="lgReps">Total reps / seconds</label><input id="lgReps" type="number" value="20"><br><button class="btn" id="lgBtn" style="margin-top:12px">Log workout</button>
+   <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px"><div><div class="stat" id="pcount">0</div><span class="mute">workouts</span></div><div><div class="stat" id="pstreak">0</div><span class="mute">day streak</span></div></div></div>
+ </div>
+ <div class="glass" style="margin-top:14px"><h3>Last 14 days</h3><canvas id="chart" height="160" style="width:100%;height:160px"></canvas></div>
+ <div class="glass" style="margin-top:14px"><h3>Skill unlocks</h3><div id="skills"></div></div>
+ <div class="glass tbl" style="margin-top:14px"><h3>History</h3><table id="hist"></table></div>
+</section>
+
+<section class="view" id="v-contact">
+ <h2>Contact</h2>
+ <div class="split" style="margin-top:14px">
+  <div class="glass"><h3>Towin Bro Fitness</h3><p>Email: <b>towinbro52@gmail.com</b></p><p>Phone: <b>+8801345772881</b></p><p>Location: Segunbagicha, Dhaka, Bangladesh</p><p class="mute">Created by Shihab</p></div>
+  <div class="glass"><form id="cForm"><label for="cn">Name</label><input id="cn" required><label for="ce">Email</label><input id="ce" type="email" required><label for="cm">Message</label><textarea id="cm" rows="4" required></textarea><br><button class="btn" style="margin-top:12px">Save message</button></form><p class="mute">This form has no server yet, so messages are stored only on this device. Please email or call above.</p></div>
+ </div>
+</section>
+</div>
+<nav class="bottom" id="navbot"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+"use strict";
+/* ---------- Exercise data. Pose angles in degrees; see rig() for axis meaning ---------- */
+const P=o=>{const a=o.a||[0,8,0],l=o.l||[0,3,0],r=o.r||[0,0,0],aL=o.aL||a,aR=o.aR||a,lL=o.lL||l,lR=o.lR||l;
+ return{rx:r[0],ry:r[1],rz:r[2],sp:o.sp||0,nk:o.nk||0,shL:aL[0],abL:aL[1],elL:aL[2],shR:aR[0],abR:aR[1],elR:aR[2],
+ hpL:lL[0],habL:lL[1],knL:lL[2],hpR:lR[0],habR:lR[1],knR:lR[2],toe:o.toe??0,flat:o.flat??0,px:o.px||0}};
+const S='ground';
+const EX=[
+{id:'pushup',n:'Push-up',lv:0,mus:'Chest, triceps, front delts, core',sets:'3 × 8–15',rest:'60–90 s',anchor:'planks',dur:2.4,
+ steps:['Hands just wider than shoulders, fingers forward.','Squeeze glutes and abs so ears, hips and heels form one line.','Lower with elbows about 45° from your ribs until chest is a fist from the floor.','Press the floor away to full arm extension.'],
+ post:'Neutral neck, ribs down, shoulder blades wrapping around the ribcage.',mist:['Sagging hips','Flared 90° elbows','Head dropping first','Half reps'],
+ prog:['Wall push-up','Incline push-up','Knee push-up','Full push-up','Diamond push-up','Archer push-up'],safe:'Stop if you feel wrist or shoulder pinching. Use fists or push-up handles for sore wrists.',
+ kf:[P({r:[70,0,0],a:[90,12,0],toe:60}),P({r:[84,0,0],a:[45,12,45],toe:60})]},
+{id:'pullup',n:'Pull-up',lv:1,mus:'Lats, biceps, rear delts, core',sets:'4 × 4–8',rest:'90–120 s',anchor:'bar',dur:3,
+ steps:['Hang with an overhand grip just outside shoulder width.','Pull shoulder blades down, then pull elbows to your hips.','Chin clears the bar, chest to bar if you can.','Lower for 2–3 seconds to a full hang.'],
+ post:'Light hollow body, legs slightly forward, shoulders away from ears at the top and bottom.',mist:['Kipping','Neck craning','Not hanging fully','Shrugged shoulders'],
+ prog:['Dead hang','Scapular pulls','Negatives','Band-assisted','Full pull-up','Archer pull-up'],safe:'Warm up shoulders first. Avoid fully passive hangs if you have shoulder pain.',
+ kf:[P({a:[178,10,0],l:[-4,3,25],nk:0}),P({a:[55,18,125],l:[12,3,45],sp:-8,nk:-12})]},
+{id:'muscleup',n:'Muscle-up',lv:2,mus:'Lats, chest, triceps, core',sets:'5 × 1–3',rest:'2–3 min',anchor:'bar',dur:4,
+ steps:['Use a false grip with the wrist over the bar.','Explosive high pull to the lower chest.','Lean over and turn over the bar quickly.','Press out to straight-arm support, then lower with control.'],
+ post:'Bar stays close to the body through the transition.',mist:['Chicken-winging','Pulling too low','Kipping with no strength base'],
+ prog:['Pull-ups to chest','Straight bar dips','Explosive pull-ups','Negative muscle-up','Full muscle-up'],safe:'Needs 10 strong pull-ups and 15 dips first. Practise with a soft landing zone.',
+ kf:[P({a:[178,10,0],l:[-4,3,25]}),P({a:[50,10,120],l:[10,3,40],sp:-12,nk:-10}),P({a:[-5,10,0],l:[5,3,35],sp:12,nk:6}),P({a:[50,10,120],l:[10,3,40],sp:-12,nk:-10})]},
+{id:'handstand',n:'Handstand',lv:1,mus:'Shoulders, wrists, core, traps',sets:'5 × 20–40 s',rest:'90 s',anchor:S,contact:['hL','hR'],dur:3.6,
+ steps:['Kick up against a wall, hands shoulder width, fingers spread.','Push the floor away, ears between arms.','Ribs in, glutes tight, legs together and pointed.','Balance with finger pressure, not by swinging.'],
+ post:'One straight line from wrists to toes, open shoulders.',mist:['Banana back','Bent elbows','Looking at the floor'],
+ prog:['Wall plank','Chest-to-wall hold','Back-to-wall hold','Freestanding kick-up','Freestanding hold'],safe:'Learn to bail out by cartwheeling out. Warm up wrists.',
+ kf:[P({r:[0,0,180],a:[178,8,0],l:[95,3,115],sp:10,toe:1}),P({r:[0,0,180],a:[178,6,0],l:[0,0,0],toe:50})]},
+{id:'hspu',n:'Handstand Push-up',lv:2,mus:'Shoulders, triceps, upper traps',sets:'4 × 3–6',rest:'2 min',anchor:S,contact:['hL','hR'],dur:3,
+ steps:['Hold a solid wall handstand.','Lower head toward the floor, elbows about 45°.','Touch head lightly or to a mat.','Press back to locked elbows.'],
+ post:'Hollow body, forearms vertical.',mist:['Flared elbows','Arching hard','Dropping fast'],
+ prog:['Pike push-up','Elevated pike push-up','Wall HSPU with box','Full range wall HSPU','Freestanding HSPU'],safe:'Use a thick mat under the head. Stop with neck pain.',
+ kf:[P({r:[0,0,180],a:[178,8,0],toe:50}),P({r:[0,0,180],a:[118,12,62],nk:-8,toe:50})]},
+{id:'planche',n:'Planche',lv:2,mus:'Front delts, chest, core, wrists',sets:'5 × 5–12 s',rest:'2–3 min',anchor:S,contact:['hL','hR'],dur:3.6,
+ steps:['Lean forward in a plank until shoulders pass the hands.','Protract shoulders, straight arms, posterior pelvic tilt.','Lift feet, tuck first, then extend.','Hold the horizontal line and breathe.'],
+ post:'Body parallel to the floor, locked elbows, rounded upper back.',mist:['Bent arms','Piking hips','Insufficient lean'],
+ prog:['Planche lean','Tuck planche','Advanced tuck','Straddle planche','Full planche'],safe:'Condition wrists and elbows for months. Stop on elbow pain.',
+ kf:[P({r:[96,0,180],a:[62,8,0],l:[75,3,115],toe:0}),P({r:[90,0,180],a:[68,8,0],l:[0,0,0],toe:30})]},
+{id:'frontlever',n:'Front Lever',lv:2,mus:'Lats, core, rear delts',sets:'5 × 5–10 s',rest:'2 min',anchor:'bar',dur:3.6,
+ steps:['Hang with straight arms and depress shoulders.','Raise legs and torso until body is horizontal, face up.','Keep arms straight and glutes tight.','Lower back down slowly.'],
+ post:'Body flat like a board, hollow position.',mist:['Hips sagging','Bent elbows','Head thrown back'],
+ prog:['Tuck front lever','Advanced tuck','One-leg','Straddle','Full front lever'],safe:'Do not jump into a lever. Build with inverted hangs and tuck holds.',
+ kf:[P({r:[-90,0,0],a:[88,6,0],l:[100,3,115],toe:0}),P({r:[-90,0,0],a:[88,6,0],l:[0,0,0],toe:30})]},
+{id:'backlever',n:'Back Lever',lv:2,mus:'Lats, chest, biceps, core',sets:'5 × 5–10 s',rest:'2 min',anchor:'bar',dur:3.6,
+ steps:['Skin the cat: rotate backward until hanging behind the bar.','Lower to horizontal, face down.','Keep arms straight, shoulders open.','Return the same way.'],
+ post:'Straight line from shoulders to toes, glutes squeezed.',mist:['Piking','Bent arms','Skipping shoulder prep'],
+ prog:['Skin the cat','Tuck back lever','Advanced tuck','Straddle','Full back lever'],safe:'Warm up shoulders and biceps tendons carefully.',
+ kf:[P({r:[90,0,0],a:[-75,6,0],l:[100,3,115]}),P({r:[90,0,0],a:[-75,6,0],l:[0,0,0],toe:30})]},
+{id:'humanflag',n:'Human Flag',lv:2,mus:'Obliques, lats, shoulders',sets:'5 × 3–8 s',rest:'2–3 min',anchor:'pole',dur:3.6,
+ steps:['Grip a vertical pole, top hand palm away, bottom palm toward you.','Push with the bottom arm, pull with the top arm.','Lift hips and legs sideways until body is horizontal.','Hold, then lower with control.'],
+ post:'Straight body, stacked hips, top arm slightly bent.',mist:['Hips dropping','Leaning away','Weak side-bend'],
+ prog:['Side plank','Vertical flag','Tuck flag','Straddle flag','Full flag'],safe:'Use a smooth pole. Train both sides equally.',
+ kf:[P({r:[0,0,-90],a:[0,8,0],aR:[0,45,20],aL:[0,40,0],l:[75,3,115]}),P({r:[0,0,-90],aR:[0,45,20],aL:[0,40,0],l:[0,3,0]})]},
+{id:'lsit',n:'L-Sit',lv:1,mus:'Hip flexors, abs, triceps',sets:'4 × 10–20 s',rest:'60–90 s',anchor:S,contact:['hL','hR'],dur:3,
+ steps:['Place hands on floor or parallettes beside hips.','Lock elbows and push shoulders down.','Lift legs until they are parallel to the floor.','Point toes and hold.'],
+ post:'Straight legs, tall chest, shoulders depressed.',mist:['Shrugging','Bent knees','Rounded back'],
+ prog:['Tuck sit','One-leg L-sit','Full L-sit','V-sit'],safe:'Do not lock the neck. Pad your wrists on hard floors.',
+ kf:[P({a:[2,6,0],l:[95,3,115],sp:-6}),P({a:[2,6,0],l:[90,3,0],sp:-8,toe:40})]},
+{id:'elbowlever',n:'Elbow Lever',lv:1,mus:'Core, forearms, shoulders',sets:'4 × 10–20 s',rest:'90 s',anchor:S,contact:['hL','hR'],dur:3.2,
+ steps:['Squat with hands turned out beside the hips.','Set elbows into your lower belly.','Lean forward over the hands.','Lift feet and straighten the body.'],
+ post:'Body level, elbows tight, gaze forward.',mist:['Elbows too wide','Hips high','Holding breath'],
+ prog:['Crow pose','Elbow lever tuck','One-leg','Full elbow lever'],safe:'Protect wrists, and keep your head clear of the floor.',
+ kf:[P({r:[88,0,0],a:[0,14,90],l:[85,3,110]}),P({r:[88,0,0],a:[0,14,90],l:[0,2,0],toe:30})]},
+{id:'oahs',n:'One-Arm Handstand',lv:2,mus:'Shoulder, core, obliques',sets:'6 × 3–10 s',rest:'2–3 min',anchor:S,contact:['hL'],dur:4,
+ steps:['Master a 60 s handstand first.','Shift weight onto one hand, fingers spread.','Lift the other hand away and keep it close.','Use the fingers to balance, hold, return.'],
+ post:'Hips stacked over the supporting hand, legs slightly split.',mist:['Collapsing the shoulder','Losing the core','Rushing weight shifts'],
+ prog:['Handstand shifts','Finger-tip handstand','Hand lifts','One-arm hold'],safe:'Train on soft ground and bail with a cartwheel.',
+ kf:[P({r:[0,0,180],a:[178,5,0],toe:50}),P({r:[0,0,178],aL:[178,0,0],aR:[0,95,0],l:[0,12,0],lR:[0,18,0],toe:50,sp:-4})]},
+{id:'pushup90',n:'90° Push-up',lv:2,mus:'Shoulders, triceps, core',sets:'4 × 2–5',rest:'2–3 min',anchor:S,contact:['hL','hR'],dur:4,
+ steps:['Start in a stable handstand.','Lower slowly with the body tilting forward.','Reach a horizontal planche-like line.','Press back up to a handstand.'],
+ post:'Straight body, shoulders forward of hands.',mist:['Piking hips','Dropping fast','Weak planche base'],
+ prog:['Pseudo planche push-up','Handstand push-up','Tuck 90°','Full 90° push-up'],safe:'Advanced skill. Use mats and a spotter.',
+ kf:[P({r:[0,0,180],a:[178,8,0],toe:50}),P({r:[88,0,180],a:[95,10,15],toe:30})]},
+{id:'dips',n:'Dips',lv:0,mus:'Triceps, chest, front delts',sets:'3 × 6–12',rest:'90 s',anchor:'bars',dur:2.6,
+ steps:['Support on parallel bars with straight arms.','Lean slightly forward and lower until elbows hit 90°.','Keep shoulders away from ears.','Press up to lockout.'],
+ post:'Chest proud, elbows tracking back, no swinging.',mist:['Going too deep too soon','Shrugging','Flared elbows'],
+ prog:['Bench dips','Negative dips','Full dips','Weighted dips'],safe:'Stop at the point where the front of the shoulder pinches.',
+ kf:[P({a:[0,10,0],l:[8,3,60],sp:6}),P({a:[-38,12,85],l:[18,3,80],sp:18,nk:-8})]},
+{id:'squat',n:'Squat',lv:0,mus:'Quads, glutes, hamstrings',sets:'4 × 12–20',rest:'60 s',anchor:S,contact:['fL','fR'],dur:3,
+ steps:['Feet shoulder width, toes slightly out.','Push hips back and bend knees together.','Descend until thighs are parallel or lower.','Drive through the whole foot to stand.'],
+ post:'Chest up, knees over toes, heels down.',mist:['Knees caving','Heels lifting','Rounded lower back'],
+ prog:['Box squat','Bodyweight squat','Pause squat','Split squat','Pistol squat'],safe:'Stop with sharp knee pain. Reduce depth if needed.',
+ kf:[P({a:[0,6,0],flat:1}),P({a:[85,6,0],l:[105,10,118],sp:28,flat:1})]},
+{id:'warmup',n:'Warm-up Jacks',lv:0,mus:'Full body',sets:'2 × 30 s',rest:'15 s',anchor:S,contact:['fL','fR'],dur:1.2,steps:['Stand tall.','Jump feet wide while raising arms overhead.','Land softly and repeat at an easy pace.'],post:'Soft knees, relaxed shoulders.',mist:['Landing stiff','Holding breath'],prog:['Marching','Jacks','Skater hops'],safe:'Low-impact version: step out instead of jumping.',cat:'extra',
+ kf:[P({a:[0,8,0],l:[0,3,0],flat:1}),P({a:[0,165,5],l:[0,22,0],flat:1})]},
+{id:'stretch',n:'Stretching Fold',lv:0,mus:'Hamstrings, back',sets:'3 × 30 s',rest:'10 s',anchor:S,contact:['fL','fR'],dur:4,steps:['Feet hip width.','Hinge forward with a long spine.','Let arms hang. Breathe slowly.'],post:'Soft knees, relaxed neck.',mist:['Bouncing','Locking knees'],prog:['Half fold','Full fold','Seated fold'],safe:'Never force the stretch.',cat:'extra',
+ kf:[P({a:[0,8,0],flat:1}),P({a:[85,8,0],sp:80,l:[0,3,8],nk:15,flat:1})]},
+{id:'dance',n:'Dance Groove',lv:0,mus:'Full body, rhythm',sets:'3 × 1 min',rest:'20 s',anchor:S,contact:['fL','fR'],dur:1.6,steps:['Bounce on the knees.','Alternate arms overhead.','Add a hip sway and have fun.'],post:'Loose joints, relaxed face.',mist:['Stiff arms'],prog:['Groove','Add steps'],safe:'Clear the floor space.',cat:'extra',
+ kf:[P({aL:[165,40,10],aR:[10,25,40],l:[10,6,30],r:[0,18,3],sp:4,flat:1}),P({aL:[10,25,40],aR:[165,40,10],l:[20,12,45],r:[0,-18,-3],sp:-4,flat:1})]},
+{id:'mobility',n:'Mobility Arm Circles',lv:0,mus:'Shoulders, thoracic spine',sets:'2 × 10 each way',rest:'10 s',anchor:S,contact:['fL','fR'],dur:3,steps:['Arms out to the sides.','Draw large slow circles.','Reverse direction.'],post:'Ribs down, neck relaxed.',mist:['Shrugging'],prog:['Small circles','Large circles','Band dislocates'],safe:'Keep it pain-free.',cat:'extra',
+ kf:[P({a:[0,90,0],flat:1}),P({a:[90,90,0],flat:1}),P({a:[170,90,0],flat:1}),P({a:[90,90,0],flat:1})]},
+{id:'cooldown',n:'Cooldown Breathing',lv:0,mus:'Whole body recovery',sets:'1 × 2 min',rest:'—',anchor:S,contact:['fL','fR'],dur:5,steps:['Stand tall.','Inhale: reach overhead.','Exhale: float arms down.'],post:'Slow nose breathing.',mist:['Rushing'],prog:['Standing','Seated'],safe:'Sit down if dizzy.',cat:'extra',
+ kf:[P({a:[0,12,0],flat:1}),P({a:[170,40,0],sp:-6,nk:-8,flat:1})]}
+];
+const LV=['Beginner','Intermediate','Advanced'],LC=['beg','int','adv'];
+const byId=id=>EX.find(e=>e.id===id);
+</script>
+<script>
+/* ---------- Procedural jointed trainer (183 cm). Replace with a rigged GLB via GLTFLoader when assets exist. ---------- */
+const D=Math.PI/180,M=(c,r=.55,m=.1)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const MAT={skin:M(0xb27f5a,.6,0),blk:M(0x111113,.7),red:M(0xe10600,.45,.2),wht:M(0xf3f3f3,.5),hair:M(0x050505,.9)};
+function limb(len,r1,r2,mat){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,16),mat);m.position.y=-len/2;g.add(m);const j=new THREE.Mesh(new THREE.SphereGeometry(r1,16,12),mat);g.add(j);return g}
+function ell(r,sx,sy,sz,mat,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),mat);m.scale.set(sx,sy,sz);m.position.set(x,y,z);return m}
+function mark(parent,x,y,z){const o=new THREE.Object3D();o.position.set(x,y,z);parent.add(o);return o}
+function buildTrainer(){
+ const root=new THREE.Group(),spine=new THREE.Group(),chest=new THREE.Group(),neck=new THREE.Group(),J={},K={};
+ root.add(spine);
+ root.add(ell(.15,1.15,.8,.78,MAT.blk,0,-.04,0));
+ const w=new THREE.Mesh(new THREE.CylinderGeometry(.17,.16,.05,20),MAT.red);w.scale.z=.78;w.position.y=.07;root.add(w);
+ const lt=new THREE.Mesh(new THREE.CylinderGeometry(.19,.16,.27,20),MAT.blk);lt.scale.z=.66;lt.position.y=.2;spine.add(lt);
+ chest.position.y=.27;spine.add(chest);
+ chest.add(ell(.2,1.1,1.05,.72,MAT.blk,0,.13,0));
+ const st=new THREE.Mesh(new THREE.BoxGeometry(.05,.3,.01),MAT.red);st.position.set(0,.12,.15);chest.add(st);
+ [-1,1].forEach(s=>{chest.add(ell(.085,1,.8,.6,MAT.blk,s*.085,.17,.1));chest.add(ell(.07,.7,1.7,.9,MAT.blk,s*.19,.04,-.02))});
+ neck.position.y=.27;chest.add(neck);
+ const nk=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,.1,12),MAT.skin);nk.position.y=.04;neck.add(nk);
+ const head=new THREE.Group();head.position.y=.15;neck.add(head);
+ head.add(ell(.105,1,1.2,1.05,MAT.skin,0,.04,0));
+ const hair=ell(.108,1,1,1.05,MAT.hair,0,.075,-.012);hair.scale.set(1,.7,1.03);head.add(hair);
+ const hb=new THREE.Mesh(new THREE.TorusGeometry(.107,.011,8,28),MAT.red);hb.rotation.x=Math.PI/2;hb.position.set(0,.095,0);hb.scale.set(1,1.04,1);head.add(hb);
+ head.add(ell(.012,1,1,1,MAT.blk,-.04,.06,.1),ell(.012,1,1,1,MAT.blk,.04,.06,.1));
+ [['L',1],['R',-1]].forEach(([n,s])=>{
+  const sh=new THREE.Group();sh.position.set(s*.225,.25,0);chest.add(sh);sh.add(ell(.065,1,1,1,MAT.skin));
+  sh.add(limb(.31,.052,.043,MAT.skin));const sl=limb(.11,.058,.056,MAT.red);sh.add(sl);
+  sh.add(ell(.038,1,1.7,1,MAT.skin,s*.0,-.1,.02));
+  const el=new THREE.Group();el.position.y=-.31;sh.add(el);el.add(limb(.27,.043,.034,MAT.skin));
+  el.add(ell(.04,1,1.5,1,MAT.skin,0,-.07,0));
+  const h=ell(.045,1,1.1,1.05,MAT.skin,0,-.3,.0);el.add(h);
+  const wr=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.04,12),MAT.red);wr.position.y=-.25;el.add(wr);
+  J['sh'+n]=sh;J['el'+n]=el;K['h'+n]=mark(el,0,-.3,0);
+  const hip=new THREE.Group();hip.position.set(s*.095,-.04,0);root.add(hip);
+  hip.add(limb(.45,.082,.062,MAT.skin));hip.add(ell(.07,.9,1.5,1.05,MAT.skin,0,-.17,.03));
+  const sh2=limb(.2,.088,.082,MAT.blk);hip.add(sh2);
+  const kn=new THREE.Group();kn.position.y=-.45;hip.add(kn);kn.add(limb(.42,.062,.042,MAT.skin));
+  kn.add(ell(.05,1,1.7,1,MAT.skin,0,-.1,-.03));
+  const an=new THREE.Group();an.position.y=-.42;kn.add(an);
+  const shoe=new THREE.Mesh(new THREE.BoxGeometry(.095,.06,.27),MAT.wht);shoe.position.set(0,-.045,.07);an.add(shoe);
+  const sole=new THREE.Mesh(new THREE.BoxGeometry(.1,.018,.28),MAT.red);sole.position.set(0,-.077,.07);an.add(sole);
+  J['hip'+n]=hip;J['kn'+n]=kn;J['an'+n]=an;
+  K['f'+n]=[mark(an,0,-.085,.19),mark(an,0,-.085,-.04)];K['t'+n]=K['f'+n][0];
+ });
+ const bars=[0].map(()=>0);
+ return{root,spine,chest,neck,J,K,
+ pose(p,anchor,contact){
+  const r=root,J_=J;
+  r.rotation.set(p.rx*D,p.ry*D,p.rz*D);
+  spine.rotation.x=p.sp*D*.5;chest.rotation.x=p.sp*D*.5;neck.rotation.x=p.nk*D;
+  J_.shL.rotation.set(-p.shL*D,0,p.abL*D);J_.shR.rotation.set(-p.shR*D,0,-p.abR*D);
+  J_.elL.rotation.x=-p.elL*D;J_.elR.rotation.x=-p.elR*D;
+  J_.hipL.rotation.set(-p.hpL*D,0,p.habL*D);J_.hipR.rotation.set(-p.hpR*D,0,-p.habR*D);
+  J_.knL.rotation.x=p.knL*D;J_.knR.rotation.x=p.knR*D;
+  const ank=(h,k)=>(p.flat>.5?(h-k):p.toe)*D;
+  J_.anL.rotation.x=ank(p.hpL,p.knL);J_.anR.rotation.x=ank(p.hpR,p.knR);
+  const v=new THREE.Vector3(),W=o=>{o.getWorldPosition(v);return v};
+  const pts=c=>c.flatMap(n=>Array.isArray(K[n])?K[n]:[K[n]]);
+  const upd=()=>{r.position.set(p.px,.95,0);r.updateMatrixWorld(true)};
+  const mean=list=>{const m=new THREE.Vector3();list.forEach(o=>m.add(W(o)));return m.multiplyScalar(1/list.length)};
+  if(anchor==='planks'){let lo=-35,hi=35;const base=p.rx;
+   for(let i=0;i<12;i++){const mid=(lo+hi)/2;r.rotation.x=(base+mid)*D;upd();const f=Math.min(W(K.hL).y,W(K.hR).y)-Math.min(W(K.tL).y,W(K.tR).y);f>0?lo=mid:hi=mid}
+   r.rotation.x=(base+(lo+hi)/2)*D;upd();
+   const m=Math.min(...pts(['hL','hR','tL','tR']).map(o=>W(o).y));r.position.y-=m;
+  }else if(anchor==='ground'){upd();const L=pts(contact);const m=mean(L);const lowest=Math.min(...L.map(o=>W(o).y));
+   r.position.x-=m.x;r.position.z-=m.z;r.position.y-=lowest;
+  }else{upd();const T={bar:[0,2.1,0],bars:[0,1.1,0],pole:[0,1.5,0]}[anchor];const m=mean([K.hL,K.hR]);
+   r.position.x+=T[0]-m.x;r.position.y+=T[1]-m.y;r.position.z+=T[2]-m.z}
+  r.updateMatrixWorld(true);
+ }};
+}
+const ease=x=>x*x*(3-2*x);
+function evalEx(ex,t){
+ const n=ex.kf.length,ph=((t/ex.dur)%1+1)%1*n,i=Math.floor(ph),f=ph-i;
+ const g=ease(Math.min(1,Math.max(0,(f-.12)/.76))),a=ex.kf[i%n],b=ex.kf[(i+1)%n],o={};
+ for(const k in a)o[k]=a[k]+(b[k]-a[k])*g;return o}
+
+/* ---------- Stage: one WebGL view with orbit, presets and playback ---------- */
+class Stage{
+ constructor(el,opts={}){
+  this.el=el;this.t=0;this.play=true;this.slow=false;this.spin=!!opts.spin;this.speed=1;this.az=.6;this.elv=.12;this.dist=5.2;this.tAz=null;
+  this.ex=EX[0];this.ok=false;
+  try{
+   const r=this.r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(r.domElement);
+   const s=this.s=new THREE.Scene();s.fog=new THREE.Fog(0x0a0a0b,7,15);
+   this.cam=new THREE.PerspectiveCamera(34,1,.1,50);
+   s.add(new THREE.HemisphereLight(0xffffff,0x330806,.9));
+   const k=new THREE.DirectionalLight(0xffffff,2.1);k.position.set(2,4,3);s.add(k);
+   const rim=new THREE.PointLight(0xff2a1a,28,12);rim.position.set(-2.5,2,-2.5);s.add(rim);
+   const fl=new THREE.Mesh(new THREE.CircleGeometry(2.2,64),M(0x151517,.9));fl.rotation.x=-Math.PI/2;s.add(fl);
+   const ring=new THREE.Mesh(new THREE.RingGeometry(2.1,2.2,64),new THREE.MeshBasicMaterial({color:0xe10600}));ring.rotation.x=-Math.PI/2;ring.position.y=.003;s.add(ring);
+   const grid=new THREE.GridHelper(4.4,22,0x442222,0x222224);grid.position.y=.002;s.add(grid);
+   this.tr=buildTrainer();s.add(this.tr.root);
+   const bm=M(0xcfcfd2,.3,.8);
+   this.bar=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,1.5,12),bm);this.bar.rotation.z=Math.PI/2;this.bar.position.y=2.1;
+   const pl=n=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.2,10),bm);m.position.set(n,1.1,-.3);return m};
+   const post=new THREE.Group();[-.75,.75].forEach(x=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.15,10),bm);p.position.set(x,1.07,0);post.add(p)});post.add(this.bar);this.rig=post;
+   this.bars=new THREE.Group();[-.22,.22].forEach(x=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.9,12),bm);b.rotation.x=Math.PI/2;b.position.set(x,1.1,0);this.bars.add(b);const l=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.1,8),bm);l.position.set(x,.55,.4);this.bars.add(l)});
+   this.pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,3,12),bm);this.pole.position.set(0,1.5,-.06);
+   s.add(post,this.bars,this.pole);
+   this.ok=true;
+   const ro=new ResizeObserver(()=>this.resize());ro.observe(el);this.resize();this.bind();
+  }catch(e){this.ok=false;el.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#a0a0a8">3D could not start in this browser (WebGL unavailable). Exercise guides still work.</div>')}
+  this.setEx(EX[0]);this.last=performance.now();requestAnimationFrame(()=>this.loop());
+ }
+ resize(){const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.r.setSize(w,h);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
+ bind(){const c=this.r.domElement;let d=null;
+  c.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);this.spin=false;this.tAz=null;this.onUser&&this.onUser()});
+  c.addEventListener('pointermove',e=>{if(!d)return;this.az-=(e.clientX-d[0])*.008;this.elv=Math.max(-.2,Math.min(1.2,this.elv+(e.clientY-d[1])*.005));d=[e.clientX,e.clientY]});
+  c.addEventListener('pointerup',()=>d=null);
+  c.addEventListener('wheel',e=>{e.preventDefault();this.dist=Math.max(2.5,Math.min(8,this.dist+e.deltaY*.004))},{passive:false});}
+ setEx(ex){this.ex=ex;this.t=0;if(!this.ok)return;const a=ex.anchor;
+  this.rig.visible=a==='bar';this.bars.visible=a==='bars';this.pole.visible=a==='pole';
+  this.dist=a==='bar'||a==='pole'?6.2:5.2;this.tgtY=a==='bar'||a==='pole'?1.15:.9}
+ view(a){this.spin=false;this.tAz=a*D}
+ loop(){requestAnimationFrame(()=>this.loop());if(!this.ok||!this.el.offsetParent)return;
+  const n=performance.now(),dt=Math.min(.05,(n-this.last)/1000);this.last=n;
+  if(this.play)this.t+=dt*this.speed*(this.slow?.3:1);
+  if(this.spin)this.az+=dt*.6;
+  if(this.tAz!==null){let d=this.tAz-this.az;d=Math.atan2(Math.sin(d),Math.cos(d));this.az+=d*.12;if(Math.abs(d)<.004)this.tAz=null}
+  const ex=this.ex;this.tr.pose(evalEx(ex,this.t),ex.anchor,ex.contact);
+  const y=this.tgtY||.9;this.cam.position.set(Math.sin(this.az)*this.dist*Math.cos(this.elv),y+Math.sin(this.elv)*this.dist,Math.cos(this.az)*this.dist*Math.cos(this.elv));
+  this.cam.lookAt(0,y,0);this.r.render(this.s,this.cam)}
+}
+</script>
+<script>
+/* ---------- State (localStorage with in-memory fallback) ---------- */
+let mem=null;const KEY='towin-bro-v1';
+const def=()=>({profile:{name:'',level:'Beginner',weight:''},logs:[],plans:[],chats:[],cur:null,msgs:[]});
+function load(){if(mem)return mem;try{mem=JSON.parse(localStorage.getItem(KEY))||def()}catch(e){mem=def()}return mem}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
+const S0=load();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+const day=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function streak(){const set=new Set(S0.logs.map(l=>l.d));let n=0,d=new Date();if(!set.has(day(d)))d.setDate(d.getDate()-1);while(set.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+const unlocked=()=>EX.filter(e=>e.cat!=='extra'&&S0.logs.filter(l=>l.ex===e.id).length>=3);
+
+/* ---------- Navigation ---------- */
+const NAV=[['home','Home','M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z'],['about','About'],['trainer','3D Trainer','M12 4a2 2 0 100 .01M12 8v7m-4-5h8m-4 5l-3 5m3-5l3 5'],['academy','Academy','M4 19V5l8 4 8-4v14l-8-4z'],['library','Library'],['chat','Chat','M4 5h16v11H9l-5 4z'],['plans','Plans'],['diet','Diet'],['progress','Progress','M4 20V10m6 10V4m6 16v-8m4 8H2'],['contact','Contact']];
+const BOT=['home','trainer','academy','chat','progress'];
+const navHTML=NAV.map(n=>`<button data-go="${n[0]}">${n[1]}</button>`).join('');
+$('#navtop').innerHTML=navHTML;
+$('#navbot').innerHTML=BOT.map(id=>{const n=NAV.find(x=>x[0]===id);return`<button data-go="${id}"><svg viewBox="0 0 24 24"><path d="${n[2]}"/></svg>${n[1]}</button>`}).join('')+'<button id="moreBtn"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</button>';
+const more=document.createElement('div');more.className='glass';more.hidden=true;more.style.cssText='position:fixed;right:12px;bottom:84px;z-index:40;display:flex;flex-direction:column;gap:4px;background:#161618';
+more.innerHTML=NAV.filter(n=>!BOT.includes(n[0])).map(n=>`<button class="chip" style="text-align:left" data-go="${n[0]}">${n[1]}</button>`).join('');document.body.appendChild(more);
+$('#moreBtn').onclick=()=>more.hidden=!more.hidden;
+function go(id){if(!NAV.some(n=>n[0]===id))id='home';more.hidden=true;$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+ $$('nav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);scrollTo(0,0);if(id==='progress')renderProgress();if(id==='home')homeStats()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ---------- Stages ---------- */
+const home=new Stage($('#stageHome'),{spin:true});
+const HL=['pushup','handstand','planche','humanflag','pullup','frontlever'];let hi=0;
+home.setEx(byId(HL[0]));setInterval(()=>{if(!home.ok)return;hi=(hi+1)%HL.length;home.setEx(byId(HL[hi]));$('#stageHome .tag').textContent='Live 3D · '+byId(HL[hi]).n},7000);
+const main=new Stage($('#stageMain'));
+$('#stageHome').dataset.x=1;
+function homeStats(){$('#hs1').textContent=S0.logs.length;$('#hs2').textContent=streak();$('#hs3').textContent=unlocked().length}
+
+/* ---------- 3D Trainer view ---------- */
+function setMain(id){const ex=byId(id);main.setEx(ex);main.play=true;$('#exName').textContent=ex.n;$('#exShort').textContent=ex.mus+' · '+ex.sets;
+ $$('#exPick .chip').forEach(c=>c.classList.toggle('on',c.dataset.ex===id));syncPlay()}
+$('#exPick').innerHTML=EX.map(e=>`<button class="chip" data-ex="${e.id}">${e.n}</button>`).join('');
+$('#exPick').onclick=e=>{const c=e.target.closest('[data-ex]');if(c)setMain(c.dataset.ex)};
+$('#playCtl').innerHTML='<button class="btn" id="bPlay">Pause</button><button class="btn ghost" id="bRep">Replay</button><button class="btn ghost" id="bSlow">Slow motion</button><button class="btn ghost" id="b360">360° spin</button>';
+$('#viewCtl').innerHTML='<button class="btn ghost" data-v="0">Front view</button><button class="btn ghost" data-v="90">Side view</button><button class="btn ghost" data-v="180">Back view</button>';
+function syncPlay(){$('#bPlay').textContent=main.play?'Pause':'Play';$('#bSlow').classList.toggle('on',main.slow);$('#b360').classList.toggle('on',main.spin)}
+$('#bPlay').onclick=()=>{main.play=!main.play;syncPlay()};
+$('#bRep').onclick=()=>{main.t=0;main.play=true;syncPlay()};
+$('#bSlow').onclick=()=>{main.slow=!main.slow;syncPlay()};
+$('#b360').onclick=()=>{main.spin=!main.spin;main.tAz=null;syncPlay()};
+main.onUser=syncPlay;
+$('#viewCtl').onclick=e=>{const b=e.target.closest('[data-v]');if(b){main.view(+b.dataset.v);syncPlay()}};
+$('#spd').oninput=e=>main.speed=+e.target.value;
+setMain('pushup');
+
+/* ---------- Academy ---------- */
+let aLv=0,detailStage=null;
+$('#lvlTabs').innerHTML=LV.map((l,i)=>`<button class="chip" data-l="${i}">${l}</button>`).join('');
+$('#lvlTabs').onclick=e=>{const b=e.target.closest('[data-l]');if(b){aLv=+b.dataset.l;renderAcademy()}};
+function exCard(e){return`<div class="glass card" data-open="${e.id}"><span class="pill ${LC[e.lv]}">${LV[e.lv]}</span><h3>${e.n}</h3><p class="mute">${e.mus}</p><span class="pill">${e.sets}</span><span class="pill">Rest ${e.rest}</span></div>`}
+function renderAcademy(){$$('#lvlTabs .chip').forEach(c=>c.classList.toggle('on',+c.dataset.l===aLv));
+ $('#acaGrid').innerHTML=EX.filter(e=>e.cat!=='extra'&&e.lv===aLv).map(exCard).join('');$('#acaDetail').hidden=true}
+function openEx(id){const e=byId(id);if(e.cat!=='extra')aLv=e.lv;go('academy');renderAcademy();const d=$('#acaDetail');d.hidden=false;
+ const li=a=>'<ul class="t">'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+ d.innerHTML=`<div class="split"><div><div class="stage" id="detStage" style="max-height:480px"><span class="tag">3D demonstration</span></div></div><div><span class="pill ${LC[e.lv]}">${LV[e.lv]}</span><h2>${e.n}</h2>
+ <p><b>Target muscles:</b> ${e.mus}</p><p><b>Sets &amp; reps:</b> ${e.sets} · <b>Rest:</b> ${e.rest}</p>
+ <div class="ctl"><button class="btn" id="dLog">Log this workout</button><button class="btn ghost" id="dMain">Open in 3D trainer</button></div>
+ <h3>Step by step</h3><ol class="t">${e.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h3>Correct posture</h3><p>${esc(e.post)}</p></div></div>
+ <div class="grid" style="margin-top:14px"><div><h3>Common mistakes</h3>${li(e.mist)}</div><div><h3>Progressions</h3><ol class="t">${e.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div><h3>Safety</h3><p>${esc(e.safe)}</p></div></div>`;
+ if(detailStage&&detailStage.ok){$('#detStage').appendChild(detailStage.r.domElement);detailStage.el=$('#detStage');detailStage.resize()}else if(!detailStage)detailStage=new Stage($('#detStage'));
+ detailStage.setEx(e);detailStage.spin=false;
+ $('#dLog').onclick=()=>logEx(e.id,0);$('#dMain').onclick=()=>{go('trainer');setMain(e.id)};d.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-open]');if(c)openEx(c.dataset.open)});
+renderAcademy();
+
+/* ---------- Library ---------- */
+function renderLib(){const q=$('#libQ').value.toLowerCase();$('#libGrid').innerHTML=EX.filter(e=>(e.n+e.mus).toLowerCase().includes(q)).map(exCard).join('')||'<p class="mute">No exercise matches that search.</p>'}
+$('#libQ').oninput=renderLib;renderLib();
+
+/* ---------- Plans ---------- */
+const PLANS=[
+{id:'p1',n:'Foundation 3-Day',lv:0,days:[['Mon',['Push-up 3×10','Squat 4×15','Dips 3×6','Cooldown']],['Wed',['Pull-up negatives 4×4','Squat 3×20','L-sit tuck 4×10 s']],['Fri',['Push-up 3×12','Handstand wall hold 5×20 s','Dips 3×8','Stretching']]]},
+{id:'p2',n:'Strength 4-Day',lv:1,days:[['Mon',['Pull-up 4×6','Dips 4×10','L-sit 4×15 s']],['Tue',['Handstand 5×30 s','Elbow lever 4×15 s','Squat 4×20']],['Thu',['Pull-up 5×5','Push-up 4×20','Warm-up Jacks']],['Sat',['Handstand 6×30 s','L-sit 5×20 s','Mobility']]]},
+{id:'p3',n:'Skills 5-Day',lv:2,days:[['Mon',['Planche lean + tuck 6×8 s','Handstand push-up 4×5']],['Tue',['Front lever tuck 6×8 s','Pull-ups 5×8']],['Wed',['Human flag drills 6×5 s','Dips 4×12']],['Fri',['Muscle-up work 6×2','Back lever tuck 5×8 s']],['Sat',['One-arm handstand shifts 6×5','Stretching + mobility']]]}];
+$('#planGrid').innerHTML=PLANS.map(p=>`<div class="glass card" data-plan="${p.id}"><span class="pill ${LC[p.lv]}">${LV[p.lv]}</span><h3>${p.n}</h3><p class="mute">${p.days.length} training days per week</p></div>`).join('');
+document.addEventListener('click',e=>{const c=e.target.closest('[data-plan]');if(!c)return;const p=PLANS.find(x=>x.id===c.dataset.plan),d=$('#planDetail'),sv=S0.plans.includes(p.id);d.hidden=false;
+ d.innerHTML=`<h3>${p.n}</h3><div class="grid" style="margin:10px 0">${p.days.map(x=>`<div class="glass"><b>${x[0]}</b><ul class="t">${x[1].map(y=>`<li>${y}</li>`).join('')}</ul></div>`).join('')}</div><button class="btn" id="svPlan">${sv?'Remove from saved':'Save this plan'}</button>`;
+ $('#svPlan').onclick=()=>{const i=S0.plans.indexOf(p.id);i<0?S0.plans.push(p.id):S0.plans.splice(i,1);save();toast(i<0?'Plan saved':'Plan removed');c.click()}});
+
+/* ---------- Diet ---------- */
+const DIET={Breakfast:[['Egg bhuna + 2 ruti','~25 g protein · ৳40–60'],['Oats with banana and milk','~15 g protein · ৳50'],['Khichuri with egg','~20 g protein · ৳50']],
+Lunch:[['Rice, dal, chicken curry, shak','~35 g protein · ৳110–140'],['Rui or tilapia, rice, mixed veg','~32 g protein · ৳100'],['Chicken bhuna, ruti, salad','~38 g protein · ৳130']],
+Dinner:[['Dim curry, ruti, vegetables','~28 g protein · ৳70'],['Dal, small rice, fish','~30 g protein · ৳90'],['Chicken soup, brown ruti','~32 g protein · ৳110']],
+'Pre-workout':[['Banana + peanuts (60–90 min before)','Carbs plus light fat · ৳25'],['Muri with chana','Quick carbs · ৳20'],['Dates + water','Fast energy · ৳30']],
+'Post-workout':[['2 boiled eggs + banana','~14 g protein · ৳35'],['Milk + chira (flattened rice)','~12 g protein · ৳45'],['Chicken with rice (within 2 h)','~30 g protein · ৳100']],
+Protein:[['Eggs','6 g each, cheapest complete protein'],['Chicken breast','~31 g per 100 g'],['Dal and chana','Pair with rice for full amino acids'],['Fish (rui, tilapia, pangas)','~20 g per 100 g'],['Milk and yogurt (doi)','Easy extra protein']],
+'Budget BD':[['Eggs + dal + rice + seasonal shak','Around ৳200–250 per day'],['Soybean (soya chunks)','High protein, low cost'],['Peanuts + banana snack','Cheap calories for hard training'],['Buy fish and vegetables in season','Lowers cost, raises variety']]};
+let dt='Breakfast';$('#dietTabs').innerHTML=Object.keys(DIET).map(k=>`<button class="chip" data-d="${k}">${k}</button>`).join('');
+function renderDiet(){$$('#dietTabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.d===dt));$('#dietGrid').innerHTML=DIET[dt].map(x=>`<div class="glass"><h3>${x[0]}</h3><p class="mute">${x[1]}</p></div>`).join('')}
+$('#dietTabs').onclick=e=>{const b=e.target.closest('[data-d]');if(b){dt=b.dataset.d;renderDiet()}};renderDiet();
+$('#dietGrid').insertAdjacentHTML('afterend','<p class="mute">Prices are rough Dhaka estimates and change. This is general guidance, not medical advice.</p>');
+
+/* ---------- Progress ---------- */
+const SEL=$('#lgEx');SEL.innerHTML=EX.map(e=>`<option value="${e.id}">${e.n}</option>`).join('');
+$('#pName').value=S0.profile.name;$('#pLvl').value=S0.profile.level;$('#pW').value=S0.profile.weight;
+$('#profForm').onsubmit=e=>{e.preventDefault();S0.profile={name:$('#pName').value.trim(),level:$('#pLvl').value,weight:$('#pW').value};save();toast('Profile saved');renderProgress()};
+function logEx(id,reps){S0.logs.push({d:day(),ex:id,reps:reps||0,t:Date.now()});save();toast('Workout logged');homeStats();renderProgress()}
+$('#lgBtn').onclick=()=>logEx(SEL.value,+$('#lgReps').value||0);
+function renderProgress(){
+ $('#pcount').textContent=S0.logs.length;$('#pstreak').textContent=streak();
+ const lvl=LV.indexOf(S0.profile.level);const plan=PLANS.find(p=>p.lv===(lvl<0?0:lvl));const wd=new Date().getDay();const today=plan.days[wd%plan.days.length];
+ let box=$('#todayBox');if(!box){box=document.createElement('div');box.id='todayBox';box.className='glass';box.style.marginTop='14px';$('#skills').parentElement.before(box)}
+ box.innerHTML=`<h3>Today's schedule · ${plan.n}</h3><ul class="t">${today[1].map(x=>`<li>${x}</li>`).join('')}</ul><p class="mute">Saved plans: ${S0.plans.length?S0.plans.map(i=>PLANS.find(p=>p.id===i).n).join(', '):'none yet'}${S0.profile.name?' · Welcome, '+esc(S0.profile.name):''}</p>`;
+ $('#skills').innerHTML=EX.filter(e=>e.cat!=='extra').map(e=>{const n=Math.min(3,S0.logs.filter(l=>l.ex===e.id).length);return`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><span>${e.n}</span><span class="mute">${n>=3?'Unlocked':n+'/3 logs'}</span></div><div class="bar"><i style="width:${n/3*100}%"></i></div></div>`}).join('');
+ const rows=[...S0.logs].reverse().slice(0,12);
+ $('#hist').innerHTML='<tr><th>Date</th><th>Exercise</th><th>Reps / s</th></tr>'+(rows.map(l=>`<tr><td>${l.d}</td><td>${byId(l.ex)?.n||l.ex}</td><td>${l.reps}</td></tr>`).join('')||'<tr><td colspan="3" class="mute">No workouts yet. Log your first one above.</td></tr>');
+ drawChart()}
+function drawChart(){const c=$('#chart'),w=c.clientWidth||600,h=160,dp=Math.min(devicePixelRatio||1,2);c.width=w*dp;c.height=h*dp;const x=c.getContext('2d');x.scale(dp,dp);
+ const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(day(d))}
+ const v=days.map(d=>S0.logs.filter(l=>l.d===d).length),mx=Math.max(3,...v),bw=(w-30)/14;
+ x.font='11px Inter,sans-serif';x.fillStyle='#a0a0a8';x.strokeStyle='rgba(255,255,255,.1)';
+ for(let g=0;g<=mx;g+=Math.ceil(mx/3)){const y=h-24-(h-44)*g/mx;x.beginPath();x.moveTo(24,y);x.lineTo(w,y);x.stroke();x.fillText(g,4,y+4)}
+ v.forEach((n,i)=>{const bh=(h-44)*n/mx;x.fillStyle=n?'#e10600':'rgba(255,255,255,.08)';x.fillRect(30+i*bw+3,h-24-Math.max(bh,2),bw-6,Math.max(bh,2));x.fillStyle='#a0a0a8';if(i%2===0)x.fillText(days[i].slice(8),30+i*bw+3,h-8)})}
+addEventListener('resize',()=>{if($('#v-progress').classList.contains('on'))drawChart()});
+
+/* ---------- Chat (offline rules; no AI API connected) ---------- */
+const BN=t=>/[ঀ-৿]/.test(t);
+const KB=[
+[/push.?up|পুশ/i,{en:'Push-up: hands just wider than shoulders, body in one line, elbows about 45°. Cannot do 5 yet? Use incline push-ups on a table or stairs, 4×8, three days a week.',bn:'পুশ-আপ: হাত কাঁধের চেয়ে একটু চওড়া, শরীর সোজা, কনুই প্রায় ৪৫° রাখুন। ৫টি না পারলে টেবিল বা সিঁড়িতে ইনক্লাইন পুশ-আপ ৪×৮, সপ্তাহে তিন দিন করুন।'}],
+[/pull.?up|পুল/i,{en:'Pull-up path: dead hang 3×20 s, scapular pulls 3×8, negatives 4×4 (lower for 4 seconds), then full reps. Keep shoulders down and avoid kipping.',bn:'পুল-আপের ধাপ: ডেড হ্যাং ৩×২০ সেকেন্ড, স্ক্যাপুলার পুল ৩×৮, নেগেটিভ ৪×৪ (৪ সেকেন্ডে নামুন), তারপর পূর্ণ রেপ। কাঁধ নিচে রাখুন, ঝাঁকুনি দেবেন না।'}],
+[/handstand|হ্যান্ডস্ট্যান্ড/i,{en:'Handstand: build wrist strength, then do wall holds (chest toward the wall) 5×20 s. Squeeze glutes, push the floor away. Practise a safe cartwheel bail-out.',bn:'হ্যান্ডস্ট্যান্ড: আগে কব্জি শক্ত করুন, তারপর দেয়ালের দিকে বুক রেখে ৫×২০ সেকেন্ড হোল্ড। নিতম্ব টাইট রাখুন, মেঝে ঠেলে দিন। নিরাপদে বেরোতে কার্টহুইল শিখুন।'}],
+[/planche|প্লাঞ্চ/i,{en:'Planche: start with planche leans 5×15 s, then tuck planche holds. Keep arms locked and protract the shoulders. Wrists and elbows need weeks of gentle conditioning.',bn:'প্লাঞ্চ: প্লাঞ্চ লিন ৫×১৫ সেকেন্ড দিয়ে শুরু করুন, পরে ট্যাক হোল্ড। হাত সোজা রাখুন, কাঁধ সামনে ঠেলুন। কব্জি ও কনুইকে ধীরে প্রস্তুত করুন।'}],
+[/lever|লিভার/i,{en:'Levers: begin with hanging leg raises and tuck holds. For the front lever keep arms straight and hips up; for the back lever warm up with skin-the-cat. 5×5–8 s holds.',bn:'লিভার: হ্যাংিং লেগ রেইজ ও ট্যাক হোল্ড দিয়ে শুরু করুন। ফ্রন্ট লিভারে হাত সোজা ও হিপ উঁচু; ব্যাক লিভারে আগে স্কিন-দ্য-ক্যাট। ৫×৫–৮ সেকেন্ড।'}],
+[/muscle.?up|মাসল/i,{en:'Muscle-up needs about 10 strong chest-high pull-ups and 15 dips first. Then train the false grip and the transition with a low bar.',bn:'মাসল-আপের আগে ১০টি শক্ত পুল-আপ ও ১৫টি ডিপ দরকার। তারপর ফলস গ্রিপ ও ট্রানজিশন নিচু বারে অনুশীলন করুন।'}],
+[/diet|food|protein|eat|meal|খাব|ডায়েট|প্রোটিন|খাবার/i,{en:'Aim for 1.6–2 g protein per kg. Affordable options: eggs, dal, soybean, chicken, rui or tilapia, milk. Breakfast: eggs + ruti. Lunch: rice, dal, fish or chicken, shak. See the Diet tab for costs.',bn:'প্রতি কেজি ওজনে ১.৬–২ গ্রাম প্রোটিন লক্ষ্য রাখুন। সাশ্রয়ী: ডিম, ডাল, সয়াবিন, মুরগি, রুই বা তেলাপিয়া, দুধ। সকালে ডিম-রুটি, দুপুরে ভাত-ডাল-মাছ/মুরগি-শাক। খরচসহ তালিকা Diet ট্যাবে।'}],
+[/sore|recover|rest|sleep|pain|hurt|ব্যথা|রিকভারি|বিশ্রাম|ঘুম/i,{en:'Recovery: sleep 7–9 hours, drink water, eat protein, and rest the same muscles 48 hours. Mild soreness is normal. Sharp or joint pain is not: stop and see a professional.',bn:'রিকভারি: ৭–৯ ঘণ্টা ঘুম, পর্যাপ্ত পানি, প্রোটিন, একই পেশিতে ৪৮ ঘণ্টা বিশ্রাম। হালকা ব্যথা স্বাভাবিক। তীব্র বা জয়েন্টের ব্যথা হলে থামুন ও বিশেষজ্ঞ দেখান।'}],
+[/wrist|কব্জি/i,{en:'Wrist care: warm up with wrist circles and rocking, use fists or parallettes, and increase handstand time slowly.',bn:'কব্জি: রিস্ট সার্কেল ও রকিং দিয়ে গরম করুন, মুষ্টি বা প্যারালেটস ব্যবহার করুন, হ্যান্ডস্ট্যান্ডের সময় ধীরে বাড়ান।'}],
+[/plan|schedule|beginner|start|শুরু|প্ল্যান|রুটিন/i,{en:'__PLAN__',bn:'__PLAN__'}]];
+const SUG={en:['Plan for me?','How to start pull-ups?','Best cheap protein?','Wrist hurts in handstand','How to recover?'],bn:['আমার জন্য প্ল্যান কী?','পুল-আপ কীভাবে শুরু করব?','সস্তা প্রোটিন কোনটা?','রিকভারি কীভাবে?','পুশ-আপ কীভাবে শিখব?']};
+function reply(t){const bn=BN(t),L=bn?'bn':'en',lv=S0.profile.level;
+ for(const[r,a]of KB)if(r.test(t)){let x=a[L];if(x==='__PLAN__'){const p=PLANS[Math.max(0,LV.indexOf(lv))];x=bn?`আপনার লেভেল ${lv}। প্ল্যান: ${p.n} (${p.days.length} দিন)। Plans ট্যাবে পুরো তালিকা দেখুন।`:`Your level is ${lv}. Suggested plan: ${p.n}, ${p.days.length} days a week. See the Plans tab for the full schedule.`}return x}
+ return bn?'আমি এখন অফলাইন কোচ মোডে আছি। পুশ-আপ, পুল-আপ, হ্যান্ডস্ট্যান্ড, প্লাঞ্চ, ডায়েট, রিকভারি বা প্ল্যান নিয়ে জিজ্ঞাসা করুন।':'I am in offline coach mode. Ask about push-ups, pull-ups, handstand, planche, levers, diet, recovery or a plan.'}
+function curChat(){let c=S0.chats.find(x=>x.id===S0.cur);if(!c){c={id:Date.now(),title:'New conversation',msgs:[]};S0.chats.unshift(c);S0.cur=c.id}return c}
+function renderChat(){const c=curChat();$('#convos').innerHTML=S0.chats.map(x=>`<button class="chip ${x.id===S0.cur?'on':''}" style="text-align:left" data-c="${x.id}">${esc(x.title)}</button>`).join('');
+ $('#msgs').innerHTML=(c.msgs.length?c.msgs:[{r:'a',t:'Hi, I am TOWIN AI TRAINER (offline coach mode). আমি বাংলা ও ইংরেজি দুটোতেই উত্তর দিতে পারি।'}]).map(m=>`<div class="m ${m.r==='u'?'u':'a'}">${esc(m.t)}</div>`).join('');
+ $('#msgs').scrollTop=1e6;$('#sugg').innerHTML=[...SUG.en.slice(0,3),...SUG.bn.slice(0,2)].map(s=>`<button class="chip" style="border-color:var(--line)">${s}</button>`).join('')}
+function send(t){t=t.trim();if(!t)return;const c=curChat();c.msgs.push({r:'u',t});if(c.title==='New conversation')c.title=t.slice(0,28);save();renderChat();
+ setTimeout(()=>{c.msgs.push({r:'a',t:reply(t)});save();renderChat()},350)}
+$('#chatForm').onsubmit=e=>{e.preventDefault();send($('#chatIn').value);$('#chatIn').value=''};
+$('#sugg').onclick=e=>{const b=e.target.closest('.chip');if(b)send(b.textContent)};
+$('#convos').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S0.cur=+b.dataset.c;save();renderChat()}};
+$('#newChat').onclick=()=>{const c={id:Date.now(),title:'New conversation',msgs:[]};S0.chats.unshift(c);S0.cur=c.id;save();renderChat()};
+renderChat();
+
+/* ---------- Contact ---------- */
+$('#cForm').onsubmit=e=>{e.preventDefault();(S0.contacts=S0.contacts||[]).push({n:$('#cn').value,e:$('#ce').value,m:$('#cm').value,t:Date.now()});save();e.target.reset();toast('Saved on this device. Please also email us.')};
+
+go(location.hash.slice(1)||'home');homeStats();
+</script>
+
+</body></html>
